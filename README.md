@@ -2,6 +2,8 @@
 
 AVLab 是建筑、景观与室内可视化的本地研究工具。它将模型出图、双图交接、单张原片校正、设计复核与归档拆成可以单独检查的步骤。当前公开源码基于 **V0.2-dev3-r1**，适合单人串行操作，尚未验证多用户协作。
 
+[工作流程与研发进度](research/README.md) · [实验研究与技术路线台账](research/ledger.md) · [入口空间对照与逐张数据](research/spatial.md)
+
 ## 先跑离线测试
 
 使用 Linux，建议 Python 3.12、Pillow、NumPy、支持 C++17 的 g++ 和 ImageMagick 7。模型导出另需 Blender。Windows 建议在配置好依赖的 WSL2 中验证。请自行选用可信环境，脚本不会安装依赖。
