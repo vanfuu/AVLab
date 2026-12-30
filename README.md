@@ -1,8 +1,10 @@
 # AVLab  ·  Architectural Visualization Lab
 
-AVLab 是建筑、景观与室内可视化的本地研究工具。它将模型出图、双图交接、单张原片校正、设计复核与归档拆成可以单独检查的步骤。当前公开源码基于 **V0.2-dev3-r1**，适合单人串行操作，尚未验证多用户协作。
+AVLab 是建筑、景观与室内可视化的本地研究工具。它将模型出图、双图交接、单张原片校正、设计复核与归档拆成可以单独检查的步骤。当前开发版为 **V0.2-dev4**，生产流程沿用 dev3-r1，适合单人串行操作，尚未验证多用户协作。
 
 [工作流程与研发进度](research/README.md) · [实验研究与技术路线台账](research/ledger.md) · [入口空间对照与逐张数据](research/spatial.md)
+
+[研究批次断点检查](research/checkpoints.md) 支持双图校验、重复原片检测和分轮恢复。
 
 ## 先跑离线测试
 
@@ -10,7 +12,7 @@ AVLab 是建筑、景观与室内可视化的本地研究工具。它将模型�
 
 ```sh
 python3 v01/av.py build
-python3 -m unittest -v test_dev test_project
+python3 -m unittest -v test_dev test_project test_trial
 ```
 
 测试使用临时数据，不会发起图像生成、访问模型资产或上传文件。工程样本、客户图纸、真实任务记录与照片不随源码提供。
