@@ -4,7 +4,7 @@ AVLab 是建筑、景观与室内可视化的本地研究工具。它将模型�
 
 [工作流程与研发进度](research/README.md) · [实验研究与技术路线台账](research/ledger.md) · [入口空间对照与逐张数据](research/spatial.md)
 
-[最新实验 C3i](research/c3i.md) · [研究批次断点检查](research/checkpoints.md) 支持双图校验、重复原片检测和分轮恢复。
+[最新实验 C3j](research/c3j.md) · [研究批次断点检查](research/checkpoints.md) 支持双图校验、重复原片检测和分轮恢复。
 
 ## 先跑离线测试
 
