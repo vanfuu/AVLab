@@ -1,0 +1,37 @@
+{
+  "project": "新项目",
+  "view": "V01",
+  "state": "初始灯光",
+  "mode": "定稿还原",
+  "editable": {},
+  "route": "B",
+  "blend": "scene.blend",
+  "frame": 1,
+  "camera": "Camera",
+  "width": 1920,
+  "height": 1080,
+  "samples": 4,
+  "guide_keep": [
+    "玻璃",
+    "透光",
+    "发光",
+    "灯",
+    "水面",
+    "glass",
+    "water",
+    "emission"
+  ],
+  "switch": {
+    "names": [],
+    "light_prefixes": [],
+    "controls": []
+  },
+  "methods": [
+    "L3",
+    "L5-A"
+  ],
+  "brief": "保持原模型比例、材质边界、可见光源、自然光方向与环境设计。",
+  "occlusion": {
+    "action": "verify"
+  }
+}

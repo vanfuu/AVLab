@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AVLab　@ID@</title>
+<style>
+*{box-sizing:border-box}body{background:#10202c;color:#f0f5f6;margin:2%;font:16px/1.55 system-ui}h1{font-size:24px;margin:0 0 8px}small{color:#b9d3d9}button,select,input,textarea{max-width:100%;font:inherit;background:#203b4d;border:1px solid #426474;border-radius:5px;color:white;padding:6px 11px;margin:3px}button{cursor:pointer}button:hover,.active{background:#00756c}section{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0}section>div{min-width:0}.pic{position:relative}img{width:100%;display:block}.grid{position:absolute;left:0;right:0;top:0;bottom:0;width:100%;height:100%;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr))}.grid button{display:block;min-height:0;min-width:0;overflow:hidden;background:#0001;margin:0;padding:0;border:1px solid #fff2;font-size:11px;line-height:1;color:#fffa;text-shadow:0 1px 2px #000}.grid button.sel{border:3px solid #ffb14e;background:#ffbc4030;color:white}form{margin:16px 0}label{display:inline-block;padding:4px 15px 4px 0}textarea{width:95%}a{color:#9aeee4}#where{width:60%}output{color:#ffce87}summary{cursor:pointer}details{margin-top:6px}@media(max-width:850px){section{grid-template-columns:1fr}#where{width:92%}}
+</style>
+<h1>@ID@　/　局部复核</h1><div>@CARDS@</div>
+<details><summary>展开全部达到阈值的位置</summary>@ALL@</details>
+<small>明暗提示固定按 @STAGE@ 与彩底、图二计算。未提示的开口、护栏缺口、高差、标识与反射仍需核对。点击仅定位，不改变复核单。</small>
+<section><div>固定彩底<div class="pic"><img src="../input/on.png"><div class="grid">@BUTTONS@</div></div></div><div><span id="title">@STAGE@</span><div class="pic"><img id="right" src="@STAGE@.png"><div class="grid">@BUTTONS@</div></div></div></section>
+@LINKS@ <button onclick="grid()">网格</button> <a id="big" href="@STAGE@.png" target="_blank">查看原尺寸</a>
+<form id="form">@FIELDS@<br>
+<input id="author" placeholder="复核人" required><input id="where" placeholder="位置，可手填构件和多个格号" required>
+<br>当前定位　<output id="spot">未选中</output>　<button type="button" onclick="appendSpot()">追加到复核位置</button>
+<br><textarea id="evidence" rows="2" placeholder="记录构件、权限、异常或模型依据" required></textarea><br><button class="active">下载复核单</button>下载后由执行方导入。刷新页面前请保存。</form>
+<script>
+let selected='';
+function grid(show){for(const g of document.querySelectorAll('.grid'))g.style.display=show||g.style.display=='none'?'grid':'none'}
+function choose(b){document.querySelector('#right').src=b.dataset.src;document.querySelector('#big').href=b.dataset.src;document.querySelector('#title').textContent=b.textContent}
+function mark(k){selected=k;grid(true);document.getElementById('spot').textContent=k;for(const b of document.querySelectorAll('[data-id]'))b.classList.toggle('sel',b.dataset.id===k)}
+function appendSpot(){if(!selected)return;const field=document.getElementById('where');if(!field.value.split(/[、,，;；\s]+/).includes(selected))field.value+=(field.value.trim()?'、':'')+selected}
+document.querySelector('#form').onsubmit=e=>{e.preventDefault();const val=k=>document.getElementById(k).value.trim();const o={id:'@ID@',request:'@REQ@',raw:'@RAW@',reviewer:val('author'),location:val('where'),evidence:val('evidence'),checks:{}};for(const x of document.querySelectorAll('select'))o.checks[x.dataset.field]=x.value;const a=document.createElement('a');a.download='@ID@_review.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+</script></html>

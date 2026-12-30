@@ -1,0 +1,46 @@
+{
+  "project": "新项目",
+  "view": "V01",
+  "state": "初始灯光",
+  "mode": "局部推敲",
+  "editable": {
+    "GlassPanel": "原位改为不透光的金属面板"
+  },
+  "route": "B",
+  "blend": "scene.blend",
+  "frame": 1,
+  "camera": "Camera",
+  "width": 1920,
+  "height": 1080,
+  "samples": 4,
+  "guide_keep": [
+    "玻璃",
+    "透光",
+    "发光",
+    "灯",
+    "水面",
+    "glass",
+    "water",
+    "emission"
+  ],
+  "switch": {
+    "names": [],
+    "light_prefixes": [],
+    "controls": []
+  },
+  "methods": [
+    "L3"
+  ],
+  "brief": "指定面板挡住后方构件，保留前景构件和相邻透明玻璃。",
+  "occlusion": {
+    "action": "opaque_proxy",
+    "targets": {
+      "GlassPanel": [
+        "PanelGlass"
+      ]
+    },
+    "transparent_materials": [
+      "RetainedGlass"
+    ]
+  }
+}

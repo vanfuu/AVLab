@@ -1,0 +1,4 @@
+interface:
+  display_name: "建筑可视化研究助手"
+  short_description: "准备建筑、室内与景观项目双图输入，复核单片校正结果、亮度与构件遮挡"
+  default_prompt: "使用 $avlab-research 按项目配置准备 L3 双图，复核单张生成结果并导出记录。"
