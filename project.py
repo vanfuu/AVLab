@@ -52,6 +52,8 @@ def inspect_all(p,h):
     require(s['receipt']['rgb'] not in seen,'生产任务重复原片');seen.add(s['receipt']['rgb'])
   if s['phase']=='approved':
    a=s['reviews'][-1]['form']
+   from local_review import regions,verdict
+   require(verdict(regions(c),a),'构件复核未通过')
    require(all(s[k]==a[k]for k in ('id','request','raw')) and all(a[k].strip()for k in ('location','reviewer','evidence')) and set(a['checks'])==set(DIM) and a['checks'][DIM[0]]=='通过' and set(a['checks'].values())<={'通过','不适用'},'通过记录缺少有效复核')
    require(j['method']+'.png' in s['outputs'],'缺少指定成片')
   states.append({**s,'method':j['method']})

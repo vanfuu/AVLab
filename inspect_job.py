@@ -22,7 +22,9 @@ def inspect(work,st,dim):
   allhits.extend((name,v['id'])for v in cells if v[key]>=lim)
   for v in sorted(cells,key=lambda v:-v[key])[:2]:
    if v[key]>=lim:hits.append(dict(region=v['id'],label=name,value=v[key],unit='灰阶' if key=='mae' else '%'))
- data=dict(all_hits=allhits,stage=stage,cells=cells,flags=hits,thresholds=dict(guide_missing=0.5,gain=0.5,mae=18))
+ from local_review import regions,locate,render
+ local=locate(regions(json.loads((work/'project.json').read_text(encoding='utf-8-sig'))),work/'on.png',out/'L3.png')
+ data=dict(local=local,all_hits=allhits,stage=stage,cells=cells,flags=hits,thresholds=dict(guide_missing=0.5,gain=0.5,mae=18))
  (out/'regions.json').write_text(json.dumps(data,ensure_ascii=False,indent=2))
  esc=lambda t:html.escape(str(t))
  opts=[('彩底','../input/on.png'),('光照','../input/guide.png'),('原片','L3.png')]+[(k,k+'.png')for k in ['L5-A','Delta2','Delta5'] if (out/(k+'.png')).is_file()]
@@ -32,4 +34,6 @@ def inspect(work,st,dim):
  fields=''.join('<label>'+esc(s)+' <select required data-field="'+esc(s)+'"><option value="">待填</option><option>通过</option><option>存疑</option><option>失败</option><option>不适用</option></select></label>'for s in dim)
  template=(Path(__file__).parent/'review.html').read_text()
  for k,v in dict(ALL=''.join(f"""<button onclick="mark('{r}')">{r} · {t}</button>""" for t,r in allhits) or '未触发',FIELDS=fields,CARDS=cards or '未触发阈值，仍需逐项核对。',BUTTONS=buttons,LINKS=links,STAGE=stage,ID=esc(st['id']),REQ=esc(st['request']),RAW=esc(st['raw'])).items():template=template.replace('@'+k+'@',v)
+ with Image.open(work/'on.png') as im:
+  template=template.replace('@LOCAL@',render(local,im.width/im.height))
  (out/'inspect.html').write_text(template)

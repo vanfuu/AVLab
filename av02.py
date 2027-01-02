@@ -35,6 +35,8 @@ def verify(d):
   require(Path(n).name==n and not (d/n).is_symlink() and hashfile(d/n)==h,'输入变动 '+n)
  require(image(d/'on.png')==image(d/'guide.png')and q['files']['on.png']!=q['files']['guide.png'],'双图重复或尺寸错误')
  cfg=read(d/'project.json')
+ from local_review import regions
+ regions(cfg)
  require(all(q[x]==cfg[x]for x in ('project','view','state')),'交接项目或工况不符')
  require('occlusion.json' in q['files'] and q['occlusion']==read(d/'occlusion.json')['action']==cfg.get('occlusion',{}).get('action','verify'),'E16 遮挡动作不一致')
  require(q['occlusion'] in ('verify','opaque_proxy','rebuild'),'遮挡操作无效')
@@ -144,6 +146,8 @@ def review(d,form):
   require(set(form.get('checks',{}))==set(DIM) and all(v in ['通过','存疑','失败','不适用'] for v in form['checks'].values()),'请按模板填完全部维度')
   require(form.get('reviewer','').strip() and form.get('evidence','').strip(),'需要复核人及依据')
   result='approved' if set(form['checks'].values())<= {'通过','不适用'} and form['checks'][DIM[0]]=='通过' else 'hold'
+  from local_review import regions,verdict
+  if not verdict(regions(read(d/'input/project.json')),form):result='hold'
   s.setdefault('reviews',[]).append(dict(form=form,at=stamp()))
   commit(d,s,result);return s
 def status(root):

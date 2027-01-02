@@ -7,15 +7,17 @@
 <small>明暗提示固定按 @STAGE@ 与彩底、图二计算。未提示的开口、护栏缺口、高差、标识与反射仍需核对。点击仅定位，不改变复核单。</small>
 <section><div>固定彩底<div class="pic"><img src="../input/on.png"><div class="grid">@BUTTONS@</div></div></div><div><span id="title">@STAGE@</span><div class="pic"><img id="right" src="@STAGE@.png"><div class="grid">@BUTTONS@</div></div></div></section>
 @LINKS@ <button onclick="grid()">网格</button> <a id="big" href="@STAGE@.png" target="_blank">查看原尺寸</a>
+@LOCAL@
 <form id="form">@FIELDS@<br>
 <input id="author" placeholder="复核人" required><input id="where" placeholder="位置，可手填构件和多个格号" required>
 <br>当前定位　<output id="spot">未选中</output>　<button type="button" onclick="appendSpot()">追加到复核位置</button>
 <br><textarea id="evidence" rows="2" placeholder="记录构件、权限、异常或模型依据" required></textarea><br><button class="active">下载复核单</button>下载后由执行方导入。刷新页面前请保存。</form>
 <script>
 let selected='';
+function toggleBoxes(){for(const r of document.querySelectorAll('svg rect'))r.style.visibility=r.style.visibility=='hidden'?'visible':'hidden'}
 function grid(show){for(const g of document.querySelectorAll('.grid'))g.style.display=show||g.style.display=='none'?'grid':'none'}
 function choose(b){document.querySelector('#right').src=b.dataset.src;document.querySelector('#big').href=b.dataset.src;document.querySelector('#title').textContent=b.textContent}
 function mark(k){selected=k;grid(true);document.getElementById('spot').textContent=k;for(const b of document.querySelectorAll('[data-id]'))b.classList.toggle('sel',b.dataset.id===k)}
 function appendSpot(){if(!selected)return;const field=document.getElementById('where');if(!field.value.split(/[、,，;；\s]+/).includes(selected))field.value+=(field.value.trim()?'、':'')+selected}
-document.querySelector('#form').onsubmit=e=>{e.preventDefault();const val=k=>document.getElementById(k).value.trim();const o={id:'@ID@',request:'@REQ@',raw:'@RAW@',reviewer:val('author'),location:val('where'),evidence:val('evidence'),checks:{}};for(const x of document.querySelectorAll('select'))o.checks[x.dataset.field]=x.value;const a=document.createElement('a');a.download='@ID@_review.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+document.querySelector('#form').onsubmit=e=>{e.preventDefault();const val=k=>document.getElementById(k).value.trim();const o={id:'@ID@',request:'@REQ@',raw:'@RAW@',reviewer:val('author'),location:val('where'),evidence:val('evidence'),checks:{},regions:Object.create(null)};for(const x of document.querySelectorAll('[data-field]'))o.checks[x.dataset.field]=x.value;for(const x of document.querySelectorAll('[data-region]'))o.regions[x.dataset.region]=x.value;const a=document.createElement('a');a.download='@ID@_review.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 </script></html>
